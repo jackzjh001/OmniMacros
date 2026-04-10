@@ -8,6 +8,14 @@
 import Testing
 @testable import OmniMacros
 
+@URLQueryItemArrayConvertible
+struct Foo{
+	@URLQueryItemArrayConvertible
+	struct Bar{
+
+	}
+}
+
 @Suite
 struct OmniMacroTests{
 	@Test func test() async throws {

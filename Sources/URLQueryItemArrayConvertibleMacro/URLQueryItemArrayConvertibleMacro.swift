@@ -28,7 +28,7 @@ struct URLQueryItemArrayConvertibleMacro: CompilerPlugin, ExtensionMacro{
 
 
 		// Check Declaration Type
-		guard let decl = declaration.as(StructDeclSyntax.self)?.memberBlock ?? declaration.as(ClassDeclSyntax.self)?.memberBlock, let declName = declaration.as(StructDeclSyntax.self)?.name.text ?? declaration.as(ClassDeclSyntax.self)?.name.text else {
+		guard let decl = declaration.as(StructDeclSyntax.self)?.memberBlock ?? declaration.as(ClassDeclSyntax.self)?.memberBlock else {
 			context.diagnose(
 				Diagnostic(
 					node: Syntax(declaration),
@@ -81,13 +81,13 @@ struct URLQueryItemArrayConvertibleMacro: CompilerPlugin, ExtensionMacro{
 			return "URLQueryItem(name: \"\(id)\", value: \(id))"
 		}
 		let structExt = """
-			extension \(declName): URLQueryItemArrayConvertible {
-				var toQueryItems: [URLQueryItem] {
-					[
-						\(queryItems.joined(separator: ",\n"))
-					]
-				}
+		extension \(type.trimmedDescription): \(protocols.map{ $0.trimmedDescription }.joined(separator: ",")) {
+			var toQueryItems: [URLQueryItem] {
+				[
+					\(queryItems.joined(separator: ",\n"))
+				]
 			}
+		}
 		"""
 		return [
 			try ExtensionDeclSyntax(.init(stringLiteral: structExt))
